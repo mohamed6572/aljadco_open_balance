@@ -16,7 +16,6 @@ import '../../core/local_service/cubit/local_cubit.dart';
 import '../../core/network/local/casheHelper.dart';
 import '../../core/shorebird_helper/update_manager.dart';
 import '../../core/widgets/custom_form_field.dart';
-import '../home_feture/dashboard_layout.dart';
 
 class LoginForm extends StatefulWidget {
   LoginForm({Key? key}) : super(key: key);
@@ -63,7 +62,7 @@ class _LoginFormState extends State<LoginForm> {
         LoginCubit.get(context).getLoginDataInfo();
         debugPrint('🔄 [LoginForm] Calling getLoginDataInfo()');
         
-        _checkForUpdates();
+      //  _checkForUpdates();
         debugPrint('🔄 [LoginForm] Calling _checkForUpdates()');
       }
     });
@@ -71,7 +70,6 @@ class _LoginFormState extends State<LoginForm> {
     _loadCompanyName();  // ✅ Better naming
     LoginCubit.get(context).getBaseUrl();
     LoginCubit.get(context).getBranches();
-    LoginCubit.get(context).getDashboardData();
   }
   final TextEditingController _dropDownSearchController = TextEditingController();
 
@@ -95,10 +93,7 @@ class _LoginFormState extends State<LoginForm> {
           if (!Platform.isWindows) {
             Utils.navigateToAndFinish(context, HomeView());
           }
-          if (Platform.isWindows || Platform.isMacOS) {
-            LoginCubit.get(context).getDashboardData();
-            Utils.navigateToAndFinish(context, DashboardLayout());
-          }
+
         }
         if (state is LoginErrorState) {
           Utils.hideLoadingScreen(context);

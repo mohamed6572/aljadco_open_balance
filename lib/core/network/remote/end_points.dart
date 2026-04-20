@@ -165,6 +165,9 @@ const String SEARCHEMPLOYEES = 'XtraAndPOS_EmployeeContract/SearchtEmployeeByTri
 const String UPDATEWORKFLOWSTEPS = 'XtraAndPOS_WorkflowTemplateSetup/UpdateSteps';
 const String GETMYTASKS = 'XtraAndPOS_Workflow/GetMyTasks';
 const String COMPLETETASK = 'XtraAndPOS_Workflow/CompleteTask';
+const String GETITEMBYBARCODE = 'XtraAndPos_GeneralLookups/GetAllItemsByBarcodeNew';
 const String CLIENTANDCOMPANYDATA = 'XtraAndPos_GeneralLookups/GetClientAndCompanyData';
+const String OPENBALANCEINIT = 'XtraAndPOS_OpenBalanceNew/OpenBalanceInit';
+const String CREATEOPENBALANCE = 'XtraAndPOS_OpenBalanceNew/CreateOpenBalance';
 
 

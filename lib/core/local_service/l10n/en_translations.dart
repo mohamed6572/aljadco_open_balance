@@ -463,6 +463,15 @@ const Map<String, String> enTranslations ={
   "videoPreview": "Video Recorded",
   "audioPreview": "Audio Recorded",
 
+  "invalid_value": "Invalid value",
+  "manual_barcode_hint": "Enter barcode manually...",
+  "added_items": "Added items",
+  "total_open_balance": "Total opening balance:",
+  "scan_barcode": "Scan barcode",
+  "unknown_name": "Unknown",
+  "unit_label": "Unit",
+  "piece_unit": "Piece",
+
 
 
 

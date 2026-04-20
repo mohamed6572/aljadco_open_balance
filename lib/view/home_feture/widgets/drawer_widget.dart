@@ -5,20 +5,14 @@ import 'package:aljadco_open_balance/core/const/styles.dart';
 import 'package:aljadco_open_balance/core/local_service/key_string.dart';
 import 'package:aljadco_open_balance/core/local_service/local_service.dart';
 import 'package:aljadco_open_balance/core/utils/utils.dart';
-import 'package:aljadco_open_balance/view/accounent_future/acountent_future.dart';
 import 'package:aljadco_open_balance/view/login_feture/cubit/login_cubit.dart';
-import 'package:aljadco_open_balance/view/sales_feture/sales_feture.dart';
-import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/local_service/cubit/local_cubit.dart';
 import '../../../core/shorebird_helper/cubit/update_cubit.dart';
 import '../../../core/shorebird_helper/update_manager.dart';
-import '../../client_feature/client_view.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../sales_feture/widgets/invoice_sales/cubit/invoice_cubit.dart';
-import '../../settings_feature/widgets/offline_page_feature/view/offline_page_view.dart';
 
 class DrawerWidget extends StatelessWidget {
    DrawerWidget({Key? key, required this.cubit}) : super(key: key);
@@ -54,41 +48,10 @@ class DrawerWidget extends StatelessWidget {
               radius: const Radius.circular(10),
               child: SingleChildScrollView(
                 controller: _scrollController,
-                     child: Column  (children:[   if ((isScreenAllowed(
-                              loginCubit.userRoles.obj?.screens, 'clients', 'العملاء')))
-                            drawerItem(
-                              icon: FluentIcons.person_board_32_regular,
-                              title: AppLocalizations.of(context)!
-                                  .translate(keyString.clients),
-                              onTap: () {
-                                Utils.navigateTo(context, ClientView());
-                              },
-                            ),
+                     child: Column  (children:[
 
 
 
-
-                          if ((isScreenAllowed(
-                              loginCubit.userRoles.obj?.screens, 'sales', 'المبيعات')))
-                            drawerItem(
-                              icon: FluentIcons.card_ui_20_regular,
-                              title:
-                                  AppLocalizations.of(context)!.translate(keyString.sales),
-                              onTap: () {
-                                Utils.navigateTo(context, SalesFeture());
-                              },
-                            ),
-
-                          if ((isScreenAllowed(
-                              loginCubit.userRoles.obj?.screens, 'accounts', 'الحسابات')))
-                            drawerItem(
-                              icon: FluentIcons.money_20_regular,
-                              title: AppLocalizations.of(context)!
-                                  .translate(keyString.accounts),
-                              onTap: () {
-                                Utils.navigateTo(context, AcountentFuture());
-                              },
-                            ),
 
 
                      ]
@@ -135,34 +98,7 @@ class DrawerWidget extends StatelessWidget {
               context.read<LocaleCubit>().toggleLocale();
             },
           ),
-          drawerItem(
-              title:
-              AppLocalizations.of(context)!.translate(keyString.offline_mode),
-              icon: Icons.wifi,
-              iconColor: AppColors.mainColor,
-              //trailing: Icon(Icons.wifi,color: AppColors.selectedColor,),
-              // مثال داخل زر حفظ الفاتورة
-              onTap: () async {
-                if(InvoiceCubit.get(context).allItemsByGroupmodel==null||InvoiceCubit.get(context).allItemsByGroupsList!.isEmpty){
-                  InvoiceCubit.get(context).getAllItemsByGroup();
-                  InvoiceCubit.get(context).loadItemsFromCache();
 
-                }
-                InvoiceCubit.get(context).noConnection=true;
-                InvoiceCubit.get(context).selectedClient=selectedClientLocal;
-                InvoiceCubit.get(context).clientsCashed=clientsLocal;
-                InvoiceCubit.get(context).invoiceInit=invoiceInitLocal;
-                Utils.navigateToAndFinish(context, OfflinePage());
-                // bool isOnline = await ConnectivityService().checkNow();
-                //
-                // if (isOnline) {
-                //   Utils.snackBarSuccess(context, message: 'Online');
-                // } else {
-                //   // أظهر رسالة خطأ للمستخدم
-                //   Utils.snackBarFailed(context, message: "لا يمكن الحفظ، تأكد من اتصال الإنترنت");
-                // }
-              }
-          ),
           drawerItem(
             title:
             AppLocalizations.of(context)!.translate(keyString.logout),

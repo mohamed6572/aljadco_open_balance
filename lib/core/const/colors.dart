@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 abstract class AppColors {
   static Color get mainColor => Color( 0xfff8aa12);
+  static Color get mainColor2 => Color(0xff2e7d32);
   static Color get selectedColor => Color(0xff0087af);
   static Color get textColorW => Color(0xffffffff);
   static Color get white => Color(0xffffffff);

@@ -3,7 +3,6 @@ import 'dart:developer';
 
 import 'package:aljadco_open_balance/core/network/local/casheHelper.dart';
 import 'package:aljadco_open_balance/models/roles_model.dart';
-import 'package:aljadco_open_balance/view/home_feture/model/dashboard_model.dart';
 import 'package:aljadco_open_balance/view/login_feture/models/loginDataInfo_model.dart';
 import 'package:aljadco_open_balance/view/login_feture/repository/login_repositroy.dart';
 import 'package:bloc/bloc.dart';
@@ -19,10 +18,6 @@ import 'package:aljadco_open_balance/view/login_feture/login_form.dart';
 import 'package:meta/meta.dart';
 
 import '../../../core/local_service/key_string.dart';
-import '../../sales_feture/widgets/invoice_return_sales/cubit/return_invoice_cubit.dart';
-import '../../sales_feture/widgets/invoice_sales/cubit/invoice_cubit.dart';
-import '../../sales_feture/widgets/invoice_sales/models/invoice_init_model.dart';
-import '../../sales_feture/widgets/sale_offer_price/cubit/sale_offer_price_cubit.dart';
 
 import 'dart:convert';
 import 'package:http/http.dart' as http;
@@ -67,11 +62,6 @@ class LoginCubit extends Cubit<LoginState> {
     Utils.base_url = base_url['base_url'];
     debugPrint('the base url ${Utils.base_url}');
   }
-//String aljadco_api = 'https://innovationksa.ddns.net:9034/Login';
-//String client_one_api = 'https://innovationksa.ddns.net:9465/Login';
-
-
-//String client_one_branch_api = 'https://innovationksa.ddns.net:9465/LoginData';
   Future<void> login({
     required String userName,
     required String password,
@@ -162,11 +152,7 @@ debugPrint('company id ${selectedBranch?.companyId}');
   }
   void disposeCubits(BuildContext context) {
 
-    BlocProvider.of<ReturnInvoiceCubit>(context).dispose();
-    BlocProvider.of<InvoiceCubit>(context).dispose();
 
-
-    BlocProvider.of<SaleOfferPriceCubit>(context).dispose();
   }
 
   void logout(BuildContext context, {bool ifUpdate = false}) {
@@ -266,75 +252,9 @@ debugPrint('company id ${selectedBranch?.companyId}');
     }
   }
 
- RolesModel userRoles = RolesModel();
-Future<void> getUserRoles()async{
-  await getUserData();
 
 
-  emit(GetUserRolesLoadingState());
-  // debugPrint('userData?.roleGroupId ${userData?.toJson()}');
-  debugPrint('================================');
-  debugPrint('userData?.roleGroupId ${userData?.roleGroupId}');
-  debugPrint('================================');
-  var response = await repository.getUserRoles(
-    id: int.tryParse(userData?.roleGroupId.toString()??'0')
-  );
-  debugPrint('the user role response ${response}');
-  if(response.isSuccess == true ){
-    debugPrint('================================');
-    debugPrint('$response');
-    debugPrint('============1====================');
-    debugPrint('${response.obj?.toJson()}');
-    debugPrint('==============2==================');
-    debugPrint('${userRoles.toJson()}');
-    debugPrint('==============3==================');
-    userRoles = response;
-debugPrint('the user roles ${userRoles.obj?.toJson()}');
-    emit(GetUserRolesSuccessState());
-  }else{
-    debugPrint('Get user roles failed: ${response.message}');
-    emit(GetUserRolesErrorState(response.message));
-  }}
 
-  DashboardModel? dashboardModel;
-Future<void> getDashboardData()async {
-  try {
-
-    emit(GetDashboardDataLoadingState());
-    var response = await repository.getDashboardData(
-
-    );
-    if (response.isSuccess == true) {
-      dashboardModel = response;
-
-      emit(GetDashboardDataSuccessState());
-    } else {
-      emit(GetDashboardDataErrorState(response.message??''));
-    }
-  } on Exception catch (e) {
-    emit(GetDashboardDataErrorState(e.toString()));
-  }
-}
-
-
-  InvoiceInit? appInit;
-  Future<void> getAppInit(context) async {
-    emit(GetAppInitLoadingState());
-
-    try {
-      final responce = await repository.getAppInit();
-
-      appInit = responce;
-      invoiceInitLocal = responce;
-      await AuthLocalDataSource.cacheData(data: responce.toJson(), key: keyString.invoiceInit);
-
-
-      emit(GetAppInitSuccessState());
-    } catch (e) {
-      debugPrint('Error: $e');
-      emit(GetAppInitErrorState('Error: $e'));
-    }
-  }
 LoginDataObj? loginData ;
   Future<void> getLoginDataInfo() async {
     emit(GetLoginDataInfoLoadingState());

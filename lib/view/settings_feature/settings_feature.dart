@@ -5,10 +5,8 @@ import 'package:aljadco_open_balance/core/local_service/key_string.dart';
 import 'package:aljadco_open_balance/core/local_service/local_service.dart';
 import 'package:aljadco_open_balance/core/utils/utils.dart';
 import 'package:aljadco_open_balance/view/login_feture/cubit/login_cubit.dart';
-import 'package:aljadco_open_balance/view/sales_feture/widgets/invoice_sales/cubit/invoice_cubit.dart';
 import 'package:aljadco_open_balance/view/settings_feature/widgets/about_us_feature/view/about_us_view.dart';
 import 'package:aljadco_open_balance/view/settings_feature/widgets/data_delation_feature/view/data_delation_view.dart';
-import 'package:aljadco_open_balance/view/settings_feature/widgets/offline_page_feature/view/offline_page_view.dart';
 import 'package:aljadco_open_balance/view/settings_feature/widgets/privacy_policy_feature/view/privacy_policy_view.dart';
 import 'package:aljadco_open_balance/view/settings_feature/widgets/support/support_view.dart';
 import 'package:aljadco_open_balance/view/settings_feature/widgets/terms_and_conditions/terms_and_conditions_view.dart';
@@ -128,23 +126,7 @@ Utils.navigateTo(context, AboutUsView());
               context.read<LocaleCubit>().toggleLocale();
             },
           ),
-          settingsItem(
-            title:
-            AppLocalizations.of(context)!.translate(keyString.offline_mode),
-            icon: Icons.wifi,
-            iconColor: AppColors.mainColor,
-           // trailing: Icon(Icons.wifi,color: AppColors.selectedColor,),
-              // مثال داخل زر حفظ الفاتورة
-              onTap: () async {
-              if(InvoiceCubit.get(context).allItemsByGroupmodel==null||InvoiceCubit.get(context).allItemsByGroupsList!.isEmpty){
-                InvoiceCubit.get(context).getAllItemsByGroup();
-                InvoiceCubit.get(context).loadItemsFromCache();
 
-              }
-              InvoiceCubit.get(context).noConnection=true;
-               Utils.navigateToAndFinish(context, OfflinePage());
-              }
-          ),
           settingsItem(
             title:
             AppLocalizations.of(context)!.translate(keyString.logout),

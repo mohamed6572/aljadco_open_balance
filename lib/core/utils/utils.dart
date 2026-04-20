@@ -28,7 +28,7 @@ GlobalKey<NavigatorState>();
 
 abstract class Utils {
 static String base_url = '';
-static String versionApp = 'V1.2.3';
+static String versionApp = 'V1.0.0';
 static String code = '';
 // User preference persisted in cache (allowToUpdateBox).
 static bool allowToUpdate = true;
@@ -430,111 +430,8 @@ String getMonthName(DateTime date) {
     'December'
   ][date.month - 1];
 }
-// Level 1: Top-level screens
-bool isScreenAllowed(List<Screens>? screens, String nameEn,String nameAr) {
-  if(userData?.wbPermission==false) return true;
-
-  if (screens == null) return false;
-
-  for (final screen in screens) {
-    print(screen.nameEn);
-    if (screen.nameEn == nameEn&&screen.nameAr == nameAr && screen.allow == true) {
-      return true;
-    }
-
-    if (screen.children != null && isMainChildAllowed(screen.children!, nameEn ,nameAr)) {
-      return true;
-    }
-  }
-  return false;
-}
-
-// Level 2: MainChildren
-bool isMainChildAllowed(List<MainChildren> children, String nameEn,String nameAr) {
-  if(userData?.wbPermission==false) return true;
-
-  for (final child in children) {
-    if (child.nameEn == nameEn &&child.nameAr == nameAr && child.allow == true) {
-      return true;
-    }
-
-    if (child.children != null && isSecondChildAllowed(child.children!, nameEn,nameAr)) {
-      return true;
-    }
-  }
-  return false;
-}
-
-// Level 3: SecoundChildren
-bool isSecondChildAllowed(List<SecoundChildren> children, String nameEn,String nameAr) {
-  if(userData?.wbPermission==false) return true;
-
-  for (final grandChild in children) {
-    if (grandChild.nameEn == nameEn && grandChild.allow == true) {
-      return true;
-    }
-
-    // If you later support deeper children here:
-    // if (grandChild.children != null && isThirdChildAllowed(grandChild.children!, nameEn)) {
-    //   return true;
-    // }
-  }
-  return false;
-}
 
 
-bool isChildScreenAllowed(List<Screens>? screens, String parentName, String childName) {
-  if (screens == null) return false;
-  if(userData?.wbPermission==false) return true;
-  // 1. Find parent screen
-  final parent = screens.firstWhere(
-        (s){
-      return  s.nameEn == parentName;
-        },
-    orElse: () => Screens(nameEn: '', allow: false), // Dummy object
-  );
-  // 2. Check parent exists and is allowed
-  if ((parent.nameEn?.isEmpty??false) || !parent.allow!) return false;
-  // 3. Check children
-  return parent.children?.any((child) {
-    return child.nameEn == childName && child.allow!;
-  }
-
-  ) ?? false;
-}
-bool isGrandChildScreenAllowed(
-    List<Screens>? screens,
-    String parentName,
-    String childName,
-    String grandChildName
-    ) {
-  if (screens == null) return false;
-  if(userData?.wbPermission==false) return true;
-  // 1. Find parent screen
-  final parent = screens.firstWhere(
-        (s) => s.nameEn == parentName,
-    orElse: () => Screens(nameEn: '', allow: false),
-  );
-
-  // 2. Check parent exists and is allowed
-  if ((parent.nameEn?.isEmpty ?? false) || !(parent.allow ?? false)) return false;
-
-  // 3. Find child screen
-  final child = parent.children?.firstWhere(
-        (c) => c.nameEn == childName && (c.allow ?? false),
-    orElse: () => MainChildren(nameEn: '', allow: false),
-  );
-
-  // 4. Check child exists and is allowed
-  if ((child?.nameEn?.isEmpty ?? true) || !(child?.allow ?? false)) return false;
-
-  // 5. Check grandchild
-  return child?.children?.any(
-        (grandChild) => grandChild.nameEn == grandChildName && (grandChild.allow ?? false),
-  ) ?? false;
-}
-// ✅ Update check logic moved to UpdateCubit
-// Use UpdateCubit.checkAppUpdate() instead
 T handleError<T>(Object e, T Function({bool isSuccess, int statusCode, String message}) creator) {
   if (e is DioException) {
     final errorMessage = e.response?.data['Message'] ?? 'Unknown error occurred';
@@ -550,11 +447,3 @@ T handleError<T>(Object e, T Function({bool isSuccess, int statusCode, String me
     message: e.toString(),
   );
 }
-final ScreenshotController appScreenshotController = ScreenshotController();
-final ScreenRecorderController appScreenRecorderController =
-ScreenRecorderController();
-
-
-InvoiceInit? invoiceInitLocal;
-clientName_Obj? selectedClientLocal;
-List<clientName_Obj> clientsLocal=[];

@@ -472,6 +472,15 @@ class keyString{
   static const String defClientCashed = 'defClientCashed';
   static const String clientsCash = 'clientsCash';
 
+  static const String invalid_value = 'invalid_value';
+  static const String manual_barcode_hint = 'manual_barcode_hint';
+  static const String added_items = 'added_items';
+  static const String total_open_balance = 'total_open_balance';
+  static const String scan_barcode = 'scan_barcode';
+  static const String unknown_name = 'unknown_name';
+  static const String unit_label = 'unit_label';
+  static const String piece_unit = 'piece_unit';
+
 
 
 

@@ -65,11 +65,7 @@ flutter:
     - assets/lang/
     - assets/
     - lib/core/widgets/
-    - lib/core/widgets/add_client_screen/
-    - lib/core/widgets/add_client_screen/mobile/
-    - lib/core/widgets/add_client_screen/tablet/
-    - lib/core/widgets/add_client_screen/desktop/
-    - lib/core/widgets/add_client_screen/widgets/
+    - lib/view/home_feture/widgets/
 
 
 flutter_launcher_icons:
