@@ -1,0 +1,230 @@
+[33mcommit 10cda952d615caf9f246e5844dc33b131cab76dc[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mspend-storage[m[33m)[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Mon Mar 10 14:39:59 2025 +0200
+
+    spend storage files  + get Init and spend storages by paged
+
+[33mcommit eafd33bf950c0df417824a5d6bf334c0cd10f3b8[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Mon Mar 10 14:35:20 2025 +0200
+
+    spend storage files  + get Init and spend storages by paged
+
+[33mcommit f619c0074d54a9ff94d797a04d2b90ded1a683e2[m[33m ([m[1;31morigin/desktop-last-version[m[33m, [m[1;32mdesktop-last-version[m[33m)[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Mon Feb 24 00:40:35 2025 +0200
+
+    desktop last version
+
+[33mcommit 78fbea44d97558b91a40339e342f8185fdba7415[m[33m ([m[1;31morigin/network-printer-feature[m[33m, [m[1;32mnetwork-printer-feature[m[33m)[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Thu Feb 20 10:44:08 2025 +0200
+
+    printer feature
+
+[33mcommit c12f5229dfb4316848ce518c96fdcfcf56b27ef2[m[33m ([m[1;31morigin/round-number-to-2[m[33m, [m[1;32mround-number-to-2[m[33m)[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Sat Feb 15 16:14:46 2025 +0200
+
+    round cash and dept to fixed 2
+
+[33mcommit 0ae7f0772b7c84eaea1103005758f3c4a308295d[m[33m ([m[1;31morigin/fix-transfer[m[33m, [m[1;32mfix-transfer[m[33m)[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Sun Feb 9 11:44:44 2025 +0200
+
+    add disc presentage
+
+[33mcommit 266993f68f0e9ad0696113c5343fdf53abfe8b48[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Sat Feb 8 14:33:57 2025 +0200
+
+    add disc presentage
+
+[33mcommit bbecfae39da130e8efa5e8259fce03c504ddadb4[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Wed Feb 5 10:23:29 2025 +0200
+
+    fix to 2
+
+[33mcommit 0c24f13d881f60d27b6c5ab36fbc87d6277669b7[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Wed Feb 5 10:13:59 2025 +0200
+
+    fix
+
+[33mcommit 99d0f61074897dc89c40a77d3ed88c8ea02ac910[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Wed Feb 5 09:47:21 2025 +0200
+
+    sub total
+
+[33mcommit e848ef7a1dfeeb7545a46d7c0e3fccd5c7069d9f[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Mon Feb 3 16:34:43 2025 +0200
+
+    fix discount
+
+[33mcommit a91df0ae3ce6b434241f675f9c8e73e761f04081[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Sat Feb 1 15:03:52 2025 +0200
+
+    remove the sub string
+
+[33mcommit 12abddd68fa369e729edc6ed447be3fab9010ae8[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Sat Feb 1 10:27:04 2025 +0200
+
+    cahnge collection name ar
+
+[33mcommit 0a10371bec446d4e6b0f3988915ec70d1554f0d3[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Fri Jan 31 23:17:02 2025 +0200
+
+    make name ar not en
+
+[33mcommit e42085570210f6319a6436adda475ebc8e84a607[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Fri Jan 31 15:22:16 2025 +0200
+
+    replace the client with end point remove the all client
+
+[33mcommit 4460b1b18623f4c328ee6950e74befdd6cfd7a15[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Thu Jan 30 19:52:24 2025 +0200
+
+    fix statment model and add sale by minus
+
+[33mcommit d349a72310fb477cc1ad19b6c495b91015f5567d[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Thu Jan 30 11:25:17 2025 +0200
+
+    fix show in statment
+
+[33mcommit 1d5497e04bc5850c19f152b99e83f0719d63ff73[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Wed Jan 29 20:59:03 2025 +0200
+
+    fix statment model
+
+[33mcommit 3f9dbe4f036e4ce3dcdab67c7ae0fe2e1ef40cc1[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Tue Jan 28 00:43:03 2025 +0200
+
+    fix statement
+
+[33mcommit 8b7734e464771e7a9a975bb9e1bc08a524aa5bd5[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Wed Jan 22 11:36:10 2025 +0200
+
+    transfrer
+
+[33mcommit 70abab06942924505e19af2f70e8f48d459c81c0[m[33m ([m[1;31morigin/fix-invoice-check-price[m[33m, [m[1;32mfix-invoice-check-price[m[33m)[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Thu Jan 16 15:05:20 2025 +0200
+
+    fix check price calculation
+
+[33mcommit d1005e7cc01a6f90cebf6e3633e94c6db52889cd[m[33m ([m[1;31morigin/add-texNo-recipts[m[33m, [m[1;32madd-texNo-recipts[m[33m)[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Thu Jan 9 17:22:52 2025 +0200
+
+    add new feature that can add bonus and gift to incvoice sales
+
+[33mcommit a2096fb71b50a886ac010a1f70a9ce7f86bc09f7[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Wed Jan 8 11:52:03 2025 +0200
+
+    fix update quntity
+
+[33mcommit e9ed2f4b5d94b79ddc999cffddde5925aa5c34d5[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Sun Jan 5 17:13:25 2025 +0200
+
+    add trxNo to recepits
+
+[33mcommit 4564e8ff556ba91ebb2bac01c02404df9ccf91cc[m[33m ([m[1;31morigin/fix-discount-price[m[33m, [m[1;32mfix-discount-price[m[33m)[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Sun Jan 5 09:30:29 2025 +0200
+
+    change the user data from login with data from invoice init
+
+[33mcommit 5880ace2945788e3a8becf2fca9d42e94fb5a7fe[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Sat Jan 4 19:40:06 2025 +0200
+
+    fix permission
+
+[33mcommit 9e6f1f98cfeb3ed757b6465b0b097117c0178160[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Sat Jan 4 19:36:04 2025 +0200
+
+    all discoount permission
+
+[33mcommit 93aa19e93266fdf8738fbd649f3eafbe4b6b3676[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Sat Jan 4 17:57:04 2025 +0200
+
+    add discount to on all total
+
+[33mcommit a551a298881da8863f513f91766cfdd20f3c488e[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Thu Jan 2 22:13:43 2025 +0200
+
+    fix the discount on the item by item
+
+[33mcommit 3ae7d4c595da3084a82b6212feeb0c2202b407b0[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Wed Jan 1 22:05:57 2025 +0200
+
+    remove the delete from transfer if slaes person and fix the return of search product
+
+[33mcommit 33ffeff5aeca89e2d8f5c46bc02ffe1cb3e5bc06[m[33m ([m[1;31morigin/fix-customer[m[33m, [m[1;32mfix-customer[m[33m)[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Wed Jan 1 12:39:19 2025 +0200
+
+    change the user data from login with data from invoice init
+
+[33mcommit 72e90734948fa55d12f82710f113c6a791cd0bda[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Wed Jan 1 11:52:47 2025 +0200
+
+    change the user data from login with data from invoice init
+
+[33mcommit 168cb8004cad508bb7afad611d52b566fff7ed93[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Wed Jan 1 10:54:33 2025 +0200
+
+    add print to sale offer price
+
+[33mcommit 7ee5951c401d97c552dd6867ad082b5413651bee[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Tue Dec 31 20:30:40 2024 +0200
+
+    fix add recipts and can send without ccenter
+
+[33mcommit 68e4bd12c9280e7c8535bdac7a18d954152bf42a[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Tue Dec 31 18:21:35 2024 +0200
+
+    remove condtion on selected invoice in add recipts
+
+[33mcommit ebbc4116470b9f3204ed52be8a227a8ed7043b53[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Tue Dec 31 16:05:34 2024 +0200
+
+    fix create invoice return
+
+[33mcommit 5a9849218a6857e5d526a9de1967c29448e37e96[m
+Author: aljadcomobiledev <aljadcomobiledev@gmail.com>
+Date:   Tue Dec 31 15:36:12 2024 +0200
+
+    fix create invoice return
+
+[33mcommit d92f279f9007d91bf87659f9e95dcea9e2e43465[m
+Author: mohamed6572 <93680801+mohamed6572@users.noreply.github.com>
+Date:   Tue Dec 31 10:50:01 2024 +0200
+
+    add print
+
+[33mcommit 88ac5626de37740d25945ded3b2e2c188cd21e5d[m
+Author: aljadcomobiledev <aljad

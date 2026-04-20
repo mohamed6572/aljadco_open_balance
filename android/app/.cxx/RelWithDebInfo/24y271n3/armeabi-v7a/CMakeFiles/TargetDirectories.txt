@@ -1,0 +1,2 @@
+C:/Users/DarkNEEs/StudioProjects/aljdco/android/app/.cxx/RelWithDebInfo/24y271n3/armeabi-v7a/CMakeFiles/edit_cache.dir
+C:/Users/DarkNEEs/StudioProjects/aljdco/android/app/.cxx/RelWithDebInfo/24y271n3/armeabi-v7a/CMakeFiles/rebuild_cache.dir
