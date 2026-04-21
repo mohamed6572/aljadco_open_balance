@@ -108,115 +108,112 @@ class _OpeningBalanceScreenState extends State<OpeningBalanceScreen> {
         final cubit = InvoiceCubit.get(context);
         final branches = cubit.openBalanceInitObj?.branches ?? <Branches>[];
 
-        return Directionality(
-          textDirection: TextDirection.rtl,
-          child: Column(
-            children: [
-            // قسم الفلاتر (الفرع والمخزن)
-            Container(
-              color: AppColors.white,
-              padding: const EdgeInsets.all(16.0),
-              child: Row(
-                children: [
-                  Expanded(child: customText("${AppLocalizations.of(context)?.translate(keyString.serial)}", "${cubit.openBalanceInitObj?.docNo}")),
+        return Column(
+          children: [
+          // قسم الفلاتر (الفرع والمخزن)
+          Container(
+            color: AppColors.white,
+            padding: const EdgeInsets.all(16.0),
+            child: Row(
+              children: [
+                Expanded(child: customText("${AppLocalizations.of(context)?.translate(keyString.serial)}", "${cubit.openBalanceInitObj?.docNo}")),
 
-                  Expanded(
-                      flex: 4,
-                      child: customDropdown(
-                        label: "${AppLocalizations.of(context)?.translate(keyString.branch_label)}",
-                        branches: branches,
-                        selectedBranch: cubit.openBalanceBranch,
-                        onChanged: cubit.changeOpenBalanceBranch,
-                      )),
-                ],
-              ),
+                Expanded(
+                    flex: 4,
+                    child: customDropdown(
+                      label: "${AppLocalizations.of(context)?.translate(keyString.branch_label)}",
+                      branches: branches,
+                      selectedBranch: cubit.openBalanceBranch,
+                      onChanged: cubit.changeOpenBalanceBranch,
+                    )),
+              ],
             ),
+          ),
 
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    // زر الماسح الضوئي أو الكاميرا المفتوحة
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 300),
-                      child: isScanning
-                          ? buildScannerView()
-                          : buildScanButton(),
-                    ),
-
-                    const SizedBox(height: 16),
-
-                    // حقل البحث اليدوي
-                    TextField(
-                      controller: _manualBarcodeController,
-                      onSubmitted: (value) => cubit.getOpenBalanceItemByBarcode(value),
-                      decoration: InputDecoration(
-                        hintText: AppLocalizations.of(context)?.translate(keyString.manual_barcode_hint),
-                        hintStyle: AppStyles.regular14(context).copyWith(color: AppColors.grey),
-                        prefixIcon: Icon(Icons.search, color: AppColors.grey),
-                        filled: true,
-                        fillColor: AppColors.white,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide.none,
-                        ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 20),
-
-                    // قائمة الأصناف المضافة
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                            '${AppLocalizations.of(context)?.translate(keyString.added_items) ?? 'Added items'} (${cubit.openBalanceItems.length})',
-                            style: AppStyles.bold16(context).copyWith(color: AppColors.black)),
-
-                      ],
-                    ),
-
-                    const SizedBox(height: 12),
-
-                    // الأصناف المضافة
-                    ...cubit.openBalanceItems.asMap().entries.map(
-                      (entry) => itemCard(context, entry.key, entry.value, cubit),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-
-            // إجمالي الرصيد في الأسفل
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 10),
-              decoration: BoxDecoration(
-                color: AppColors.white,
-                boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10)],
-              ),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
+                  // زر الماسح الضوئي أو الكاميرا المفتوحة
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 300),
+                    child: isScanning
+                        ? buildScannerView()
+                        : buildScanButton(),
+                  ),
+
+                  const SizedBox(height: 16),
+
+                  // حقل البحث اليدوي
+                  TextField(
+                    controller: _manualBarcodeController,
+                    onSubmitted: (value) => cubit.getOpenBalanceItemByBarcode(value),
+                    decoration: InputDecoration(
+                      hintText: AppLocalizations.of(context)?.translate(keyString.manual_barcode_hint),
+                      hintStyle: AppStyles.regular14(context).copyWith(color: AppColors.grey),
+                      prefixIcon: Icon(Icons.search, color: AppColors.grey),
+                      filled: true,
+                      fillColor: AppColors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  // قائمة الأصناف المضافة
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(AppLocalizations.of(context)?.translate(keyString.total_open_balance) ?? 'Total opening balance:',
+                      Text(
+                          '${AppLocalizations.of(context)?.translate(keyString.added_items) ?? 'Added items'} (${cubit.openBalanceItems.length})',
                           style: AppStyles.bold16(context).copyWith(color: AppColors.black)),
-                      Text('${cubit.openBalanceGrandTotal}',// ${AppLocalizations.of(context)?.translate(keyString.ryial) ?? 'SAR'}
-                          style: AppStyles.bold20(context).copyWith(color: AppColors.mainColor2)),
+
                     ],
                   ),
-                  SizedBox(height: 8),
-                  CustomButton(
-                    height: 45,
-                    onTap: (){
-                      cubit.saveOpenBalance();
-                    },text: ' ${AppLocalizations.of(context)?.translate(keyString.save)}',)
+
+                  const SizedBox(height: 12),
+
+                  // الأصناف المضافة
+                  ...cubit.openBalanceItems.asMap().entries.map(
+                    (entry) => itemCard(context, entry.key, entry.value, cubit),
+                  ),
                 ],
               ),
             ),
-          ],
           ),
+
+          // إجمالي الرصيد في الأسفل
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 10),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 10)],
+            ),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(AppLocalizations.of(context)?.translate(keyString.total_open_balance) ?? 'Total opening balance:',
+                        style: AppStyles.bold16(context).copyWith(color: AppColors.black)),
+                    Text('${cubit.openBalanceGrandTotal}',// ${AppLocalizations.of(context)?.translate(keyString.ryial) ?? 'SAR'}
+                        style: AppStyles.bold20(context).copyWith(color: AppColors.mainColor2)),
+                  ],
+                ),
+                SizedBox(height: 8),
+                CustomButton(
+                  height: 45,
+                  onTap: (){
+                    cubit.saveOpenBalance();
+                  },text: ' ${AppLocalizations.of(context)?.translate(keyString.save)}',)
+              ],
+            ),
+          ),
+        ],
         );
       },
     );
